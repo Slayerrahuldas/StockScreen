@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0f766e"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"><link rel="stylesheet" href="style.css"><title>MIS import</title></head>
+<body><div class="wrap narrow">
+<h1>MIS import</h1>
+<p class="sub">Upload the daily file every day. Upload the master file only when your item list changes.</p>
+<div class="panel" id="login" hidden>
+<h2>Sign in</h2>
+<p class="sub">MIS login only.</p>
+<label>Email <input type="email" id="email" autocomplete="username"></label>
+<label>Password <input type="password" id="pass" autocomplete="current-password"></label>
+<button class="btn" id="signin" type="button">Sign in</button>
+<div class="status" id="s-login" role="status"></div>
+</div>
+<div id="tools" hidden>
+<div class="panel"><h2>Daily raw stock file</h2><p class="sub">The CurrentStock export from the software.</p>
+<div class="row"><input type="file" id="f-raw" accept=".xlsx"><button class="btn" data-kind="raw" type="button">Import stock</button></div>
+<div class="status" id="s-raw" role="status"></div></div>
+<div class="panel"><h2>Master file</h2><p class="sub">Any Excel with a sheet that has Basepack Code, Item Description, Division and MRP columns. Replaces the current master list.</p>
+<div class="row"><input type="file" id="f-master" accept=".xlsx"><button class="btn" data-kind="master" type="button">Import master</button></div>
+<div class="status" id="s-master" role="status"></div></div>
+<p class="row"><a href="index.html">View the stock list</a><button class="btn plain" id="signout" type="button">Sign out</button></p>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1"></script><script src="config.js"></script><script src="common.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script><script src="parse.js"></script><script src="admin.js"></script></body></html>
