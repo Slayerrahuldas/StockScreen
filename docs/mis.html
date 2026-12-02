@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0f766e"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"><link rel="stylesheet" href="style.css"><title>MIS stock update</title></head>
+<body><div class="wrap narrow">
+<h1>MIS stock update</h1>
+<p class="sub">Upload the daily stock file here every day.</p>
+<div class="panel" id="login"><h2>Password</h2><p class="sub">Enter the password to unlock this page.</p><label>Password <input type="password" id="pass" autocomplete="current-password"></label><button class="btn" id="signin" type="button">Unlock</button><div class="status" id="s-login" role="status"></div></div>
+<div id="tools" hidden>
+<div class="panel"><h2>Daily raw stock file</h2><p class="sub">The CurrentStock export from the software.</p><div class="row"><input type="file" id="f-raw" accept=".xlsx"><button class="btn" data-kind="raw" type="button">Import stock</button></div><div class="status" id="s-raw" role="status"></div></div>
+<p class="row"><a href="index.html">View the stock list</a><button class="btn plain" id="signout" type="button">Lock</button></p>
+</div></div>
+<script>window.ROLE = "mis";</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1"></script><script src="config.js"></script><script src="common.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script><script src="parse.js"></script><script src="admin-common.js"></script></body></html>

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0f766e"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"><link rel="stylesheet" href="style.css"><title>Current stock</title></head>
+<body><div class="wrap">
+<h1>Current stock</h1>
+<p class="sub" id="meta">Loading…</p>
+<div class="bar">
+<input type="search" id="q" placeholder="Search by name, code or MRP" aria-label="Search by name, code or MRP" autocomplete="off">
+<select id="div" aria-label="Division"><option value="">All divisions</option></select>
+<div class="sum" id="sum"></div>
+</div>
+<div class="tw"><table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1"></script><script src="config.js"></script><script src="common.js"></script><script src="app.js"></script></body></html>
