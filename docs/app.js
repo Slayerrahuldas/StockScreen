@@ -3,10 +3,10 @@ let items = [], hasStock = false, sortKey = null, sortDir = 1;
 
 function render() {
   const toks = $("q").value.trim().toLowerCase().split(/\s+/).filter(Boolean), dv = $("div").value;
-  let list = items.filter(r => (!dv || r.division === dv) && toks.every(t => {
-    const n = Number(t);
-    return r.name.toLowerCase().includes(t) || r.code.startsWith(t) || (!isNaN(n) && r.mrp != null && Math.abs(r.mrp - n) < 0.005);
-  }));
+  const mtxt = $("qm").value.trim().replace(/,/g, ""), mn = mtxt === "" ? null : Number(mtxt);
+  let list = items.filter(r => (!dv || r.division === dv) &&
+    toks.every(t => r.name.toLowerCase().includes(t) || r.code.startsWith(t)) &&
+    (mn === null || (!isNaN(mn) && r.mrp != null && Math.abs(r.mrp - mn) < 0.005)));
   if (sortKey) {
     const v = r => { const x = sortKey === "code" ? Number(r.code) : r[sortKey]; return x == null ? -1 : x; };
     list = list.slice().sort((a, b) => { const x = v(a), y = v(b); return (typeof x === "string" ? x.localeCompare(y) : x - y) * sortDir; });
@@ -37,6 +37,7 @@ async function init() {
 }
 
 $("q").addEventListener("input", render);
+$("qm").addEventListener("input", render);
 $("div").addEventListener("change", render);
 $("head").addEventListener("click", e => {
   const th = e.target.closest("th");

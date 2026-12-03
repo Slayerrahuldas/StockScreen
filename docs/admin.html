@@ -6,7 +6,7 @@
 <div class="panel" id="login"><h2>Password</h2><p class="sub">Enter the password to unlock this page.</p><label>Password <input type="password" id="pass" autocomplete="current-password"></label><button class="btn" id="signin" type="button">Unlock</button><div class="status" id="s-login" role="status"></div></div>
 <div id="tools" hidden>
 <div class="panel"><h2>Daily raw stock file</h2><p class="sub">The CurrentStock export from the software.</p><div class="row"><input type="file" id="f-raw" accept=".xlsx"><button class="btn" data-kind="raw" type="button">Import stock</button></div><div class="status" id="s-raw" role="status"></div></div>
-<div class="panel"><h2>Master file</h2><p class="sub">Any Excel with a sheet that has Basepack Code, Item Description, Division and MRP columns. Replaces the current master list.</p><div class="row"><input type="file" id="f-master" accept=".xlsx"><button class="btn" data-kind="master" type="button">Import master</button></div><div class="status" id="s-master" role="status"></div></div>
+<div class="panel"><h2>Master file</h2><p class="sub">Any Excel with a sheet that has Basepack Code and Item Description columns. Division and MRP are used when present. Replaces the current master list.</p><div class="row"><input type="file" id="f-master" accept=".xlsx"><button class="btn" data-kind="master" type="button">Import master</button></div><div class="status" id="s-master" role="status"></div></div>
 <div class="panel"><h2>Change a password</h2><p class="sub">Use at least 8 characters.</p>
 <label>Which password <select id="who"><option value="mis">MIS password</option><option value="admin">Admin password</option></select></label>
 <label>New password <input type="password" id="np1" autocomplete="new-password"></label>

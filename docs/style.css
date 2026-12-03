@@ -18,12 +18,11 @@ a{color:var(--accent)}
 .status{display:none;margin-top:10px;padding:9px 12px;border-radius:8px;font-size:14px}
 .status.ok{display:block;background:var(--accentbg)}
 .status.err{display:block;background:var(--warnbg);color:var(--err)}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;display:flex;gap:10px;flex-wrap:wrap}
-.bar input{flex:1 1 240px}
-.bar select{flex:0 1 180px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.bar input,.bar select{width:100%;min-width:0}
 input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.sum{flex:1 0 100%;color:var(--muted);font-size:14px}
+.sum{grid-column:1/-1;color:var(--muted);font-size:14px}
 .tw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
 table{border-collapse:collapse;width:100%}
 th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
@@ -44,4 +43,11 @@ td.z{color:var(--err);font-weight:600}
   td.stock{position:absolute;right:12px;top:10px;font-size:20px;font-weight:600;color:var(--ink)}
   td.stock.z{color:var(--err)}
   td.empty{padding:20px}
+}
+@media (max-width:640px){  /* phones: code or name on row one, division and MRP share row two */
+  .bar{position:static;grid-template-columns:1fr 1fr}
+  #q{grid-column:1/-1;order:1}
+  #div{order:2}
+  #qm{order:3}
+  .sum{order:4}
 }

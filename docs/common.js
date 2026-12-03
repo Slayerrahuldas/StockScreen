@@ -19,17 +19,19 @@ async function fetchAll(table, orderBy) {  // the API returns at most 1000 rows 
 
 // Master list + latest stock file -> one list. Items only in the stock file are marked isNew.
 async function loadStock() {
-  const [master, stock, meta] = await Promise.all([fetchAll("master_items", "pos"), fetchAll("stock", "code"), sb.from("meta").select("*")]);
+  const [master, stock, meta, saved] = await Promise.all([fetchAll("master_items", "pos"), fetchAll("stock", "code"), sb.from("meta").select("*"), fetchAll("item_mrp", "code").catch(() => [])]);
   if (meta.error) throw meta.error;
   const info = Object.fromEntries(meta.data.map(m => [m.key, m.value]));
-  const hasStock = !!info.stock, got = new Map(stock.map(s => [s.code, s])), known = new Set();
+  // MRP: latest daily file first, then the last MRP we saw, then the master list.
+  const hasStock = !!info.stock, got = new Map(stock.map(s => [s.code, s])), known = new Set(), seen = new Map(saved.map(m => [m.code, m.mrp]));
+  const pick = (...v) => { const x = v.find(a => a != null); return x == null ? null : Number(x); };
   const items = master.map(m => {
     known.add(m.code);
     const s = got.get(m.code);
     return { code: m.code, name: m.name, isNew: false, division: normDiv(m.division || (s && s.division)),
-             mrp: numOrNull(m.mrp != null ? m.mrp : s && s.mrp), cases: hasStock ? (s ? Number(s.cases) : 0) : null };
+             mrp: pick(s && s.mrp, seen.get(m.code), m.mrp), cases: hasStock ? (s ? Number(s.cases) : 0) : null };
   });
   stock.filter(s => !known.has(s.code)).forEach(s => items.push({ code: s.code, name: s.name || s.code, isNew: true,
-    division: normDiv(s.division), mrp: numOrNull(s.mrp), cases: Number(s.cases) }));
+    division: normDiv(s.division), mrp: pick(s.mrp, seen.get(s.code)), cases: Number(s.cases) }));
   return { items, info, hasStock, hasMaster: master.length > 0 };
 }
