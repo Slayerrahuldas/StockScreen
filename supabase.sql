@@ -4,12 +4,15 @@ create extension if not exists pgcrypto with schema extensions;
 create table if not exists master_items (code text primary key, division text, name text, mrp numeric, pos integer);
 create table if not exists stock (code text primary key, division text, name text, mrp numeric, cases numeric not null);
 create table if not exists meta (key text primary key, value jsonb not null);
+-- Last MRP seen for every basepack in a daily file. Kept even when the item later has zero stock.
+create table if not exists item_mrp (code text primary key, mrp numeric not null);
 create table if not exists app_auth (who text primary key check (who in ('admin', 'mis')), hash text not null);
 create table if not exists login_attempts (id bigserial primary key, who text not null, tried_at timestamptz not null default now());
 
 alter table master_items enable row level security;
 alter table stock enable row level security;
 alter table meta enable row level security;
+alter table item_mrp enable row level security;
 alter table app_auth enable row level security;
 alter table login_attempts enable row level security;
 
@@ -17,9 +20,11 @@ alter table login_attempts enable row level security;
 drop policy if exists "anyone can read" on master_items;
 drop policy if exists "anyone can read" on stock;
 drop policy if exists "anyone can read" on meta;
+drop policy if exists "anyone can read" on item_mrp;
 create policy "anyone can read" on master_items for select to anon, authenticated using (true);
 create policy "anyone can read" on stock for select to anon, authenticated using (true);
 create policy "anyone can read" on meta for select to anon, authenticated using (true);
+create policy "anyone can read" on item_mrp for select to anon, authenticated using (true);
 
 -- Remove the functions from the earlier email-login version, if they exist.
 drop function if exists replace_master(jsonb, jsonb);
@@ -65,6 +70,10 @@ begin
   insert into stock (code, division, name, mrp, cases)
     select x->>'code', x->>'division', x->>'name', nullif(x->>'mrp', '')::numeric, (x->>'cases')::numeric
     from jsonb_array_elements(items) x;
+  insert into item_mrp (code, mrp)
+    select x->>'code', (x->>'mrp')::numeric from jsonb_array_elements(items) x
+    where nullif(x->>'mrp', '') is not null
+  on conflict (code) do update set mrp = excluded.mrp;
   insert into meta (key, value) values ('stock', info) on conflict (key) do update set value = excluded.value;
   return jsonb_build_object('ok', true, 'count', jsonb_array_length(items));
 end $$;

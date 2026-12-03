@@ -23,6 +23,8 @@ Share `index.html` with salespeople and `mis.html` with the MIS person. On Andro
 - Forgot the admin password? In the SQL Editor run:
   `update app_auth set hash = extensions.crypt('NEW-PASSWORD', extensions.gen_salt('bf')) where who = 'admin';`
 - Anyone with the link can view the stock list. The pages ask search engines not to list them.
+- MRP comes from the daily file: for each basepack, the batch with the latest PKM (packing month); a tie goes to the later expiry date. If an item is not in today's file the tool shows the last MRP it saw, and then the MRP in the master list.
+- Search: one box for code or name, one for MRP (exact match, so 235 finds MRP 235 only), and the division filter.
 - Stock is Units ÷ UPC per row, added up per basepack. Items in the raw file but not in the master show as "New item".
 - Divisions: CPD, BEVS and FNB show as FNB; PP and OND show as PP. Edit `DIVMAP` in `docs/common.js`.
 - Supabase's free plan pauses a project after a week without use. A paused project keeps its data.
